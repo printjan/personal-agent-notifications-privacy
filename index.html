@@ -30,11 +30,12 @@
     </section>
     <section aria-labelledby="services">
       <h2 id="services">Services that handle data</h2>
-      <p>Meta’s WhatsApp Cloud API handles messages. When a tunnel is enabled, ngrok or Cloudflare forwards webhook requests to the operator’s computer, depending on which tunnel is in use. If the operator asks a connected coding assistant to read a reply, the reply may be included in that assistant’s session.</p>
+      <p>Meta’s WhatsApp Cloud API processes message contents, phone numbers and delivery information. Tailscale Funnel relays encrypted webhook traffic to the operator’s computer. The computer decrypts the requests and verifies Meta’s signature before processing the message. Tailscale can handle connection metadata. An optional connectivity check sends the public service hostname to Google Public DNS.</p>
+      <p>When a connected coding assistant reads a reply or prepares an update, the message and task label can become part of the assistant’s session and may be processed by its model provider. A local model can be used where supported. Avoid sending secrets or sensitive documents.</p>
     </section>
     <section aria-labelledby="storage">
       <h2 id="storage">Storage and retention</h2>
-      <p>The tool keeps local message history and delivery records on the operator’s Windows computer until they are manually removed. It stores API credentials in Windows Credential Manager.</p>
+      <p>The tool stores message text, task labels and delivery records in a local database on the operator’s Windows computer until manually removed. The application does not separately encrypt the message text or delete it on a timer. Local software with access to the database can read it. It stores API credentials in Windows Credential Manager.</p>
     </section>
     <section aria-labelledby="data-deletion">
       <h2 id="data-deletion">Data deletion and contact</h2>
